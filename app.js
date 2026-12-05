@@ -13,8 +13,7 @@
     navigation.hidden = !desktop && !open;
   }
 
-  setMenu(false);
-  desktopLayout.addEventListener("change", () => {
+  function syncLayout() {
     const focusWasInMenu = navigation.contains(document.activeElement);
     const focusWasOnToggle = document.activeElement === menuButton;
     setMenu(false);
@@ -24,7 +23,14 @@
     } else if (desktopLayout.matches && focusWasOnToggle) {
       navigation.querySelector("a").focus();
     }
-  });
+  }
+
+  setMenu(false);
+  if (typeof desktopLayout.addEventListener === "function") {
+    desktopLayout.addEventListener("change", syncLayout);
+  } else {
+    desktopLayout.addListener(syncLayout);
+  }
 
   menuButton.addEventListener("click", () => {
     setMenu(menuButton.getAttribute("aria-expanded") !== "true");
@@ -59,7 +65,8 @@
   const labelNodes = document.querySelectorAll("[data-copy-label]");
 
   function showLanguage(requestedLanguage) {
-    const language = Object.hasOwn(translations, requestedLanguage) ? requestedLanguage : "en";
+    const isSupported = Object.prototype.hasOwnProperty.call(translations, requestedLanguage);
+    const language = isSupported ? requestedLanguage : "en";
     const text = translations[language];
 
     for (const element of textNodes) {
