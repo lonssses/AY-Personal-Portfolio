@@ -4,6 +4,7 @@
   const header = document.querySelector(".site-header");
   const menuButton = document.querySelector("#menu-toggle");
   const navigation = document.querySelector("#site-nav");
+  const languageControl = document.querySelector(".language-control");
   const desktopLayout = window.matchMedia("(min-width: 64rem)");
 
   function setMenu(open) {
@@ -14,18 +15,28 @@
   }
 
   function syncLayout() {
-    const focusWasInMenu = navigation.contains(document.activeElement);
-    const focusWasOnToggle = document.activeElement === menuButton;
+    const focused = document.activeElement;
+    const focusWasInMenu = navigation.contains(focused);
+    const focusWasOnToggle = focused === menuButton;
+
+    // Keep keyboard focus in the same order as the visible header.
+    if (desktopLayout.matches) {
+      languageControl.before(navigation);
+    } else {
+      languageControl.after(navigation);
+    }
     setMenu(false);
 
     if (!desktopLayout.matches && focusWasInMenu) {
       menuButton.focus();
     } else if (desktopLayout.matches && focusWasOnToggle) {
       navigation.querySelector("a").focus();
+    } else if (focusWasInMenu) {
+      focused.focus();
     }
   }
 
-  setMenu(false);
+  syncLayout();
   if (typeof desktopLayout.addEventListener === "function") {
     desktopLayout.addEventListener("change", syncLayout);
   } else {
@@ -105,7 +116,7 @@
   }
 
   showLanguage(savedLanguage);
-  picker.closest(".language-control").hidden = false;
+  languageControl.hidden = false;
 
   picker.addEventListener("change", () => {
     showLanguage(picker.value);

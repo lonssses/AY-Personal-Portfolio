@@ -49,7 +49,11 @@ function boot(savedLanguage, alterContent = () => {}) {
   assert.equal(labelNodes.length, [...html.matchAll(/\sdata-copy-label="/g)].length);
   assert.ok(textNodes.length && labelNodes.length);
 
-  const control = { hidden: /\shidden\b/.test(html.match(/<div\b[^>]*class="language-control"[^>]*>/)[0]) };
+  const control = {
+    hidden: /\shidden\b/.test(html.match(/<div\b[^>]*class="language-control"[^>]*>/)[0]),
+    before() {},
+    after() {},
+  };
   const select = html.match(/<select\b[^>]*id="language-picker"[^>]*>([\s\S]*?)<\/select>/)[1];
   const options = [...select.matchAll(/<option\b([^>]*)>/g)]
     .map(([, tag]) => ({ value: attribute(tag, "value") }));
@@ -60,7 +64,7 @@ function boot(savedLanguage, alterContent = () => {}) {
   const menu = element({ hidden: /\shidden\b/.test(menuMarkup) }, {
     "aria-expanded": attribute(menuMarkup, "aria-expanded"),
   });
-  const nav = element({ hidden: false });
+  const nav = element({ hidden: false, contains() { return false; } });
   const navMarkup = html.match(/<nav\b[^>]*id="site-nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
   const target = { focused: false, focus() { this.focused = true; } };
 
@@ -70,6 +74,7 @@ function boot(savedLanguage, alterContent = () => {}) {
     querySelector(selector) {
       return ({
         ".site-header": header,
+        ".language-control": control,
         "#menu-toggle": menu,
         "#site-nav": nav,
         "#language-picker": picker,
@@ -182,7 +187,7 @@ for (const [scenario, alterContent] of rejected) {
     assert.equal(actual.language, "en");
     assert.ok(actual.text.includes("View on GitHub"));
     assert.ok(actual.text.includes("Opens in a new tab."));
-    assert.match(actual.text[page.textKeys.indexOf("privacyText")], /Project links open GitHub/);
+    assert.match(actual.text[page.textKeys.indexOf("privacyText")], /project and profile links open GitHub/);
     assert.equal(page.control.hidden, true);
     assert.deepEqual(page.writes, []);
     page.checkMobileMenu();

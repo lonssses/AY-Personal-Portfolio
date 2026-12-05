@@ -39,7 +39,7 @@ git diff --cached --check
 - Desktop and mobile layouts use the AY identity, dark colors, emerald accents, project cards and a timeline.
 - The menu opens the right sections. English is the default, and the language picker also supports Kazakh and Russian.
 - The browser saves only the chosen language code under `portfolio.language`. Language switching still works if browser storage is blocked.
-- The privacy statement is visible. The contact link stays pending until the owner provides an approved professional profile.
+- The privacy statement is visible and the contact link uses the owner's approved public GitHub profile.
 - The README and both editable UML sources are present.
 
 ## Testing requirements
@@ -47,7 +47,7 @@ git diff --cached --check
 - Check both JavaScript files for syntax errors.
 - Open the local site in a browser. Check desktop and mobile layouts, each jump link and the mobile menu. Use the keyboard to check that focus is visible.
 - Switch to each language, reload and check that the selected language stays. Try a fresh browser session and a browser session with storage blocked.
-- Check that the privacy statement is visible and the contact link stays pending. Review the files for private data and unsupported facts.
+- Check the privacy statement and the approved public profile link. Review the files for private data and unsupported facts.
 - Report the checks you actually run and any checks you could not run.
 
 ## Human approval requirements

@@ -1,6 +1,8 @@
 # AY Portfolio
 
-This is the portfolio for Alkhan Yerdaulet, an Information Systems student at KBTU. It shows his education, university subjects, academic projects, interests, achievements, work and career plans. The Contact and Privacy section shows the privacy statement. An approved contact link is pending.
+This is the portfolio for Alkhan Yerdaulet, an Information Systems student at KBTU. It shows his education, university subjects, academic projects, interests, achievements, work and career plans. Contact and Privacy links to his approved public GitHub profile and explains visitor privacy.
+
+[Open the public portfolio](https://alkhan-portfolio.ifree.page/).
 
 ## Technologies
 
@@ -40,6 +42,9 @@ ay-portfolio/
 | `docs/task7-review.md` | Task 7 decisions and open findings. |
 | `tests/` | Scripts for local checks. |
 
+See the [design](docs/design.md), [requirements traceability](docs/traceability.md)
+and [license and asset notes](LICENSE.md).
+
 ## Run locally
 
 1. Open a terminal in the `ay-portfolio` folder. Use Python 3.
@@ -72,7 +77,7 @@ The browser scripts use an existing Playwright setup and Chrome. They can also c
 
 Keep `data-copy-version` on `<html>` in `index.html` equal to `window.portfolioContentVersion` in `content.js`. Update both values when you change translation text or keys. Keep the English HTML text in sync with the English translations. Use one commit for the release so these files go together.
 
-## Deploy to InfinityFree later
+## Deploy to InfinityFree
 
 1. After the site owner approves deployment, open the free hosting account in InfinityFree. [InfinityFree free hosting](https://www.infinityfree.com/)
 2. Open the File Manager for the chosen domain. Upload `index.html`, `styles.css`, `content.js` and `app.js` from the same Git commit into that domain’s `htdocs` folder. [InfinityFree file upload guide](https://forum.infinityfree.com/t/why-are-my-files-deleted-after-uploading-them/49310)
@@ -80,11 +85,12 @@ Keep `data-copy-version` on `<html>` in `index.html` equal to `window.portfolioC
 4. In a normal browser, check all seven section links, the mobile menu, keyboard focus, all three languages, language after refresh, GitHub links and the privacy text. [InfinityFree browser check](https://forum.infinityfree.com/t/browser-security-system-features-and-limitations/49353)
 5. Under normal network conditions, open the browser Network panel, turn off the cache there and reload the public page at least three times. Record the page load time for each run, the device, the browser and the results. Task 1 NFR-06 sets a target of three seconds or less. Mark the live check **PASS** if all runs meet the target, or **FAIL** if a run is over the target.
 
-Live HTTPS, website and load checks are **PENDING**.
+The first public release was checked on 5 December 2026. Chrome load times
+with the cache off were 779 ms, 812 ms and 859 ms. Repeat the checks for each new release.
 
 ## Known limitations
 
-- This version is local. The InfinityFree setup and checks are for a later task.
-- The contact link needs an approved professional profile from the site owner.
+- InfinityFree may show a browser check on the first visit.
+- Physical phone and Safari with VoiceOver checks need a device and tester.
 - The language choice stays in the same browser and site address. If storage is blocked, the language still changes on the open page. A visit without a valid saved choice starts in English.
 - The website needs its JavaScript for language switching. The English text and section links are in the HTML.

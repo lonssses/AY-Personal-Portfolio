@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-copy-version="1">
+<html lang="en" data-copy-version="2">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -60,7 +60,7 @@
     <div class="study-grid">
       <section id="education" class="section" aria-labelledby="education-heading" tabindex="-1">
         <h2 id="education-heading" data-copy="educationTitle">Education</h2>
-        <ol class="timeline">
+        <ol class="timeline" role="list">
           <li>
             <h3 data-copy="schoolName">Lyceum No. 39</h3>
             <p data-copy="schoolDescription">My previous school.</p>
@@ -74,7 +74,8 @@
 
       <section id="subjects" class="section" aria-labelledby="subjects-heading" tabindex="-1">
         <h2 id="subjects-heading" data-copy="subjectsTitle">University Subjects</h2>
-        <ul class="subject-list">
+        <p class="subjects-summary" data-copy="subjectsSummary">These subjects cover programming and computer hardware, mathematics and data, society, and languages.</p>
+        <ul class="subject-list" role="list">
           <li data-copy="subjectStatistics">Statistics</li>
           <li data-copy="subjectDiscrete">Discrete Structures</li>
           <li data-copy="subjectEnglish">English</li>
@@ -147,7 +148,7 @@
       <div class="personal-grid">
         <div>
           <h3 data-copy="interestsTitle">Interests</h3>
-          <ul class="interest-list">
+          <ul class="interest-list" role="list">
             <li data-copy="football">Football</li>
             <li data-copy="tennis">Tennis</li>
             <li data-copy="counterStrike">Counter-Strike</li>
@@ -155,7 +156,7 @@
         </div>
         <div>
           <h3 data-copy="achievementsTitle">Achievements</h3>
-          <ul class="awards">
+          <ul class="awards" role="list">
             <li>
               <strong data-copy="mathAwardPlace">Third place</strong>
               <span data-copy="mathAward">CIS math olympiad</span>
@@ -171,7 +172,7 @@
 
     <section id="work" class="section" aria-labelledby="work-heading" tabindex="-1">
       <h2 id="work-heading" data-copy="workTitle">Work Experience and Future Plans</h2>
-      <ol class="timeline career-timeline">
+      <ol class="timeline career-timeline" role="list">
         <li>
           <h3 data-copy="workItemTitle">Tele2</h3>
           <p data-copy="workDescription">Internet services</p>
@@ -186,11 +187,13 @@
     <section id="contact" class="section contact-section" aria-labelledby="contact-heading" tabindex="-1">
       <div>
         <h2 id="contact-heading" data-copy="contactTitle">Contact and Privacy</h2>
-        <p class="contact-status" data-copy="contactStatus">I will add my professional profile link after I approve it.</p>
+        <a class="button-link button-secondary" href="https://github.com/lonssses"
+          target="_blank" rel="noopener noreferrer" aria-describedby="github-new-tab-hint"
+          data-copy="contactLinkLabel">My GitHub profile</a>
       </div>
       <div class="privacy-copy">
         <h3 data-copy="privacyTitle">Privacy statement</h3>
-        <p data-copy="privacyText">You can read my portfolio without giving me your name or email. This site uses localStorage in your browser to save your language choice when storage is available. On InfinityFree, the host uses a cookie to check your browser and may record your IP address. Project links open GitHub in a new tab. GitHub's privacy policy applies when you visit. If I add a contact link, the other service will handle your message under its own privacy policy.</p>
+        <p data-copy="privacyText">You can read my portfolio without giving me your name or email. This site uses localStorage in your browser to save your language choice when storage is available. On InfinityFree, the host uses a cookie to check your browser and may record your IP address. The project and profile links open GitHub in a new tab. GitHub's privacy policy applies when you visit.</p>
       </div>
     </section>
   </main>

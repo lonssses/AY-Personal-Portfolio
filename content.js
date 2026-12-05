@@ -1,4 +1,4 @@
-window.portfolioContentVersion = "1";
+window.portfolioContentVersion = "2";
 window.portfolioContent = {
   en: {
     pageTitle: "Alkhan Yerdaulet — Portfolio",
@@ -24,6 +24,7 @@ window.portfolioContent = {
     schoolName: "Lyceum No. 39",
     schoolDescription: "My previous school.",
     subjectsTitle: "University Subjects",
+    subjectsSummary: "These subjects cover programming and computer hardware, mathematics and data, society, and languages.",
     subjectStatistics: "Statistics",
     subjectDiscrete: "Discrete Structures",
     subjectEnglish: "English",
@@ -57,9 +58,9 @@ window.portfolioContent = {
     plansTitle: "Future plans",
     plansDescription: "I want to keep building my career in internet services and telecommunications.",
     contactTitle: "Contact and Privacy",
-    contactStatus: "I will add my professional profile link after I approve it.",
+    contactLinkLabel: "My GitHub profile",
     privacyTitle: "Privacy statement",
-    privacyText: "You can read my portfolio without giving me your name or email. This site uses localStorage in your browser to save your language choice when storage is available. On InfinityFree, the host uses a cookie to check your browser and may record your IP address. Project links open GitHub in a new tab. GitHub's privacy policy applies when you visit. If I add a contact link, the other service will handle your message under its own privacy policy.",
+    privacyText: "You can read my portfolio without giving me your name or email. This site uses localStorage in your browser to save your language choice when storage is available. On InfinityFree, the host uses a cookie to check your browser and may record your IP address. The project and profile links open GitHub in a new tab. GitHub's privacy policy applies when you visit.",
     footerTop: "Back to top"
   },
   kk: {
@@ -86,6 +87,7 @@ window.portfolioContent = {
     schoolName: "№ 39 лицей",
     schoolDescription: "Бұрын осы лицейде оқыдым.",
     subjectsTitle: "Университет пәндері",
+    subjectsSummary: "Бұл пәндер бағдарламалау мен компьютер құрылғыларын, математика мен деректерді, қоғамды және тілдерді қамтиды.",
     subjectStatistics: "Статистика",
     subjectDiscrete: "Дискретті құрылымдар",
     subjectEnglish: "Ағылшын тілі",
@@ -119,9 +121,9 @@ window.portfolioContent = {
     plansTitle: "Алдағы жоспарлар",
     plansDescription: "Интернет қызметтері мен телекоммуникация саласында кәсіби дамуды жалғастырғым келеді.",
     contactTitle: "Байланыс және құпиялық",
-    contactStatus: "Кәсіби профилімнің сілтемесін мақұлдаған соң, оны осында қосамын.",
+    contactLinkLabel: "Менің GitHub профилім",
     privacyTitle: "Құпиялық туралы мәлімдеме",
-    privacyText: "Портфолиомды көру үшін маған атыңызды немесе электрондық пошта мекенжайыңызды берудің қажеті жоқ. Браузер рұқсат етсе, сайт таңдаған тіліңізді жергілікті жадта (localStorage) сақтайды. Сайт InfinityFree хостингінде ашылғанда, хостинг браузеріңізді тексеру үшін cookie файлын пайдаланады және IP мекенжайыңызды тіркеуі мүмкін. Жоба сілтемелері GitHub сайтын жаңа қойындыда ашады. GitHub сайтына өткенде оның құпиялық саясаты қолданылады. Байланыс сілтемесі қосылса, сол арқылы жіберген хабарламаңызды сыртқы қызмет өз құпиялық саясатына сай өңдейді.",
+    privacyText: "Портфолиомды көру үшін маған атыңызды немесе электрондық пошта мекенжайыңызды берудің қажеті жоқ. Браузер рұқсат етсе, сайт таңдаған тіліңізді жергілікті жадта (localStorage) сақтайды. Сайт InfinityFree хостингінде ашылғанда, хостинг браузеріңізді тексеру үшін cookie файлын пайдаланады және IP мекенжайыңызды тіркеуі мүмкін. Жоба мен профиль сілтемелері GitHub сайтын жаңа қойындыда ашады. GitHub сайтына өткенде оның құпиялық саясаты қолданылады.",
     footerTop: "Бет басына өту"
   },
   ru: {
@@ -148,6 +150,7 @@ window.portfolioContent = {
     schoolName: "Лицей № 39",
     schoolDescription: "Моя прежняя школа.",
     subjectsTitle: "Университетские предметы",
+    subjectsSummary: "Эти предметы охватывают программирование и устройство компьютеров, математику и данные, общество и языки.",
     subjectStatistics: "Статистика",
     subjectDiscrete: "Дискретные структуры",
     subjectEnglish: "Английский язык",
@@ -181,9 +184,9 @@ window.portfolioContent = {
     plansTitle: "Планы на будущее",
     plansDescription: "Я хочу и дальше развиваться в сфере интернет-услуг и телекоммуникаций.",
     contactTitle: "Контакты и приватность",
-    contactStatus: "Я добавлю ссылку на свой профессиональный профиль после её проверки и подтверждения.",
+    contactLinkLabel: "Мой профиль на GitHub",
     privacyTitle: "Заявление о конфиденциальности",
-    privacyText: "Вы можете просматривать моё портфолио, не сообщая мне своё имя или адрес электронной почты. Сайт сохраняет выбранный язык в хранилище браузера (localStorage), если оно доступно. При размещении сайта на InfinityFree хостинг использует файл cookie для проверки браузера и может записывать ваш IP-адрес. Ссылки на проекты открывают GitHub в новой вкладке. При переходе действует политика конфиденциальности GitHub. Если я добавлю ссылку для связи, сообщения, отправленные по ней, будет обрабатывать внешний сервис по своей политике конфиденциальности.",
+    privacyText: "Вы можете просматривать моё портфолио, не сообщая мне своё имя или адрес электронной почты. Сайт сохраняет выбранный язык в хранилище браузера (localStorage), если оно доступно. При размещении сайта на InfinityFree хостинг использует файл cookie для проверки браузера и может записывать ваш IP-адрес. Ссылки на проекты и профиль открывают GitHub в новой вкладке. При переходе действует политика конфиденциальности GitHub.",
     footerTop: "Наверх"
   }
 };

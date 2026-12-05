@@ -19,7 +19,7 @@ rectangle "Portfolio website" {
   usecase "View academic projects" as Projects
   usecase "View interests and achievements" as Interests
   usecase "View work and future plans" as Work
-  usecase "Read contact and privacy" as Privacy
+  usecase "Read privacy and open GitHub profile" as Privacy
   usecase "Change language" as Language
 }
 
@@ -32,7 +32,7 @@ Visitor -- Work
 Visitor -- Privacy
 Visitor -- Language
 
-note right of Privacy
-  The profile link is pending.
+note right of Projects
+  Project links open GitHub in a new tab.
 end note
 @enduml

@@ -8,9 +8,9 @@ const project = path.resolve(__dirname, '..');
 const sections = ['home', 'education', 'subjects', 'projects', 'interests', 'work', 'contact'];
 const storageKey = 'portfolio.language';
 const locales = {
-  en: ['Home', 'Privacy statement', 'View on GitHub'],
-  ru: ['Главная', 'Заявление о конфиденциальности', 'Посмотреть на GitHub'],
-  kk: ['Басты бет', 'Құпиялық туралы мәлімдеме', 'GitHub-та көру'],
+  en: ['Home', 'Privacy statement', 'View on GitHub', 'My GitHub profile'],
+  ru: ['Главная', 'Заявление о конфиденциальности', 'Посмотреть на GitHub', 'Мой профиль на GitHub'],
+  kk: ['Басты бет', 'Құпиялық туралы мәлімдеме', 'GitHub-та көру', 'Менің GitHub профилім'],
 };
 const repos = [
   ['Smart Campus Room Availability Checker', 'https://github.com/lonssses/Smart-Campus-Assignment-04'],
@@ -70,8 +70,11 @@ async function checkHome(page) {
   for (const [title] of repos) {
     assert.ok(await page.getByRole('heading', { name: title, exact: true }).isVisible());
   }
-  assert.equal(await page.locator('#contact a').count(), 0);
-  return 'Home 200. Name, KBTU, Tele2, Lyceum No. 39, 11 subjects, 3 project titles and pending contact matched.';
+  const contact = page.locator('#contact a');
+  assert.equal(await contact.getAttribute('href'), 'https://github.com/lonssses');
+  assert.equal(await contact.getAttribute('target'), '_blank');
+  assert.equal(await contact.getAttribute('rel'), 'noopener noreferrer');
+  return 'Home 200. Name, KBTU, Tele2, Lyceum No. 39, 11 subjects, 3 projects and safe GitHub contact matched.';
 }
 
 async function checkCopy(page, locale) {
@@ -93,9 +96,10 @@ async function checkCopy(page, locale) {
   assert.deepEqual(data.mismatches, []);
   assert.equal(await page.locator('html').getAttribute('lang'), locale);
   assert.equal(await page.locator('#language-picker').inputValue(), locale);
-  const [home, privacy, github] = locales[locale];
+  const [home, privacy, github, contact] = locales[locale];
   assert.equal(await page.locator('#site-nav a[href="#home"]').innerText(), home);
   assert.equal(await page.locator('#contact [data-copy="privacyTitle"]').innerText(), privacy);
+  assert.equal(await page.locator('#contact a').innerText(), contact);
   for (const label of await page.locator('[data-copy="githubLinkLabel"]').all()) {
     assert.equal(await label.innerText(), github);
   }
@@ -292,11 +296,21 @@ async function main() {
       await page.keyboard.press('Space');
       assert.equal(await menu.getAttribute('aria-expanded'), 'true');
       assert.equal(await page.locator('#site-nav').isVisible(), true);
+      for (const locale of ['en', 'ru', 'kk']) {
+        await choose(page, locale);
+        await menu.focus();
+        await page.keyboard.press('Tab');
+        assert.equal((await focusState(page)).id, 'language-picker');
+        await page.keyboard.press('Tab');
+        assert.equal(await page.evaluate(() => document.activeElement.hash), '#home');
+        await page.keyboard.press('Shift+Tab');
+        assert.equal((await focusState(page)).id, 'language-picker');
+      }
       await page.keyboard.press('Escape');
       assert.equal(await menu.getAttribute('aria-expanded'), 'false');
       assert.equal((await focusState(page)).id, 'menu-toggle');
       await navigate(page, true);
-      return 'Space opened menu. Escape closed it and returned focus. All 7 menu links moved focus to the target.';
+      return 'Tab order matched the mobile layout in all languages. Escape and all 7 links moved focus correctly.';
     }, { viewport: { width: 390, height: 844 } });
     for (const [index, [title]] of repos.entries()) {
       await test('T' + (10 + index), title + ' GitHub link', page => repoCase(page, index), { allowPopup: true });

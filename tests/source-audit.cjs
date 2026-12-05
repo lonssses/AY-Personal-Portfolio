@@ -29,7 +29,7 @@ assert.ok(files.includes("README.md"));
 assert.ok(files.includes("docs/diagrams/task3-use-case.puml"));
 assert.ok(files.includes("docs/diagrams/task3-components.mmd"));
 assert.ok(!files.some(file => /(?:^|\/)(?:node_modules|package\.json|package-lock\.json|\.env(?:\.|$))/.test(file)));
-assert.equal((read("index.html").match(permissions) || []).length, 3);
+assert.equal((read("index.html").match(permissions) || []).length, 4);
 assert.ok(!/\b(?:innerHTML|outerHTML|insertAdjacentHTML|document\.write)\b|\beval\s*\(/.test(checkout));
 assert.ok(!/<form\b|\b(?:fetch|XMLHttpRequest|WebSocket)\s*\(/i.test(checkout));
 for (const match of read("index.html").matchAll(/\bsrc="([^"]+)"/g)) {
@@ -42,7 +42,8 @@ for (const match of read("styles.css").replace(/\/\*[\s\S]*?\*\//g, "").matchAll
 let hits = 0;
 for (const revision of revisions) {
   for (const file of lines(runGit("ls-tree", "-r", "--name-only", revision))) {
-    if (!/\.(?:js|css|html|md|puml|mmd)$/i.test(file)) continue;
+    assert.ok(/\.(?:c?js|css|html|md|puml|mmd)$/i.test(file) || file === ".gitignore",
+      "Unexpected file type in Git history: " + file);
     const text = runGit("show", revision + ":" + file);
     hits += secretPatterns.filter(pattern => pattern.test(text)).length;
   }
@@ -51,6 +52,6 @@ assert.equal(hits, 0, "Common private data or secret patterns matched. Values ar
 runGit("fsck", "--full");
 console.log(
   "T27 PASS | Source, docs and Git | " + files.length + " tracked files, README and two UML sources; " +
-  "three safe external links, local runtime files, " + revisions.length + " commits scanned, " +
+  "four safe external links, local runtime files, " + revisions.length + " commits scanned, " +
   hits + " common pattern hits, git fsck passed, " + remotes.length + " configured remotes"
 );
