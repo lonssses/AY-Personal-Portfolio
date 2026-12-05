@@ -1,0 +1,38 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam defaultFontColor #162823
+skinparam ArrowColor #3E5B51
+skinparam usecase {
+  BackgroundColor #EBF7F1
+  BorderColor #34745A
+}
+
+actor Visitor
+
+rectangle "Portfolio website" {
+  usecase "View home and about me" as Home
+  usecase "View education" as Education
+  usecase "View university subjects" as Subjects
+  usecase "View academic projects" as Projects
+  usecase "View interests and achievements" as Interests
+  usecase "View work and future plans" as Work
+  usecase "Read contact and privacy" as Privacy
+  usecase "Change language" as Language
+}
+
+Visitor -- Home
+Visitor -- Education
+Visitor -- Subjects
+Visitor -- Projects
+Visitor -- Interests
+Visitor -- Work
+Visitor -- Privacy
+Visitor -- Language
+
+note right of Privacy
+  The profile link is pending.
+end note
+@enduml

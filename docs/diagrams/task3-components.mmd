@@ -1,0 +1,19 @@
+flowchart TB
+    Host["InfinityFree<br/>Static site files"]
+
+    subgraph Browser["Visitor's browser"]
+        direction TB
+        Page["index.html<br/>Header, menu and language picker<br/>Page sections, contact and privacy"]
+        Style["styles.css<br/>Desktop and mobile layout<br/>Colors and small animations"]
+        App["app.js<br/>Mobile menu and language change"]
+        Copy["content.js<br/>Kazakh, Russian and English text"]
+        Storage["Browser storage<br/>localStorage<br/>portfolio.language"]
+
+        Page -->|Loads| Style
+        Page -->|Loads| Copy
+        Page <-->|Loads app and gets updates| App
+        App -->|Reads text| Copy
+        App <-->|Reads and saves language| Storage
+    end
+
+    Host -->|Sends site files| Browser
