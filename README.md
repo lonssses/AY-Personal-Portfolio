@@ -1,6 +1,6 @@
 # AY Portfolio
 
-This is the Task 4 portfolio for Alkhan Yerdaulet, an Information Systems student at KBTU. It shows his education, university subjects, academic projects, interests, achievements, work and career plans. The Contact and Privacy section shows the privacy statement. An approved contact link is pending.
+This is the portfolio for Alkhan Yerdaulet, an Information Systems student at KBTU. It shows his education, university subjects, academic projects, interests, achievements, work and career plans. The Contact and Privacy section shows the privacy statement. An approved contact link is pending.
 
 ## Technologies
 
@@ -21,10 +21,12 @@ ay-portfolio/
 ├── app.js
 ├── README.md
 ├── AGENTS.md
-└── docs/
-    └── diagrams/
-        ├── task3-use-case.puml
-        └── task3-components.mmd
+├── docs/
+│   ├── task7-review.md
+│   └── diagrams/
+│       ├── task3-use-case.puml
+│       └── task3-components.mmd
+└── tests/
 ```
 
 | File | Purpose |
@@ -35,6 +37,8 @@ ay-portfolio/
 | `app.js` | Mobile navigation and language choice. |
 | `AGENTS.md` | Project rules and checks. |
 | `docs/diagrams/` | Editable PlantUML and Mermaid diagrams from Task 3. |
+| `docs/task7-review.md` | Task 7 decisions and open findings. |
+| `tests/` | Scripts for local checks. |
 
 ## Run locally
 
@@ -48,11 +52,35 @@ ay-portfolio/
 3. Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in a browser.
 4. Press **Ctrl+C** in the terminal when you want to stop the server.
 
+## Run the tests
+
+Run these commands in the `ay-portfolio` folder with Node.js. Keep the local server open for the two browser scripts.
+
+```powershell
+node --check app.js
+node --check content.js
+node tests/translations.cjs
+node tests/browser.cjs http://127.0.0.1:8000/
+node tests/supplement.cjs http://127.0.0.1:8000/
+node tests/source-audit.cjs
+git diff --check
+```
+
+The browser scripts use an existing Playwright setup and Chrome. They can also check Edge when it is available. If Node cannot find Playwright, set `PORTFOLIO_PLAYWRIGHT` to the full path of the Playwright module. Use `PORTFOLIO_CHROME` and `PORTFOLIO_EDGE` for custom browser paths. The other scripts use Node.js and Git from the project folder.
+
+## Change translations
+
+Keep `data-copy-version` on `<html>` in `index.html` equal to `window.portfolioContentVersion` in `content.js`. Update both values when you change translation text or keys. Keep the English HTML text in sync with the English translations. Use one commit for the release so these files go together.
+
 ## Deploy to InfinityFree later
 
 1. After the site owner approves deployment, open the free hosting account in InfinityFree. [InfinityFree free hosting](https://www.infinityfree.com/)
-2. Open the File Manager for the chosen domain. Upload `index.html`, `styles.css`, `content.js` and `app.js` together in that domain’s `htdocs` folder. [InfinityFree file upload guide](https://forum.infinityfree.com/t/why-are-my-files-deleted-after-uploading-them/49310)
-3. Open the site address. Check the menu, all three languages and a mobile layout.
+2. Open the File Manager for the chosen domain. Upload `index.html`, `styles.css`, `content.js` and `app.js` from the same Git commit into that domain’s `htdocs` folder. [InfinityFree file upload guide](https://forum.infinityfree.com/t/why-are-my-files-deleted-after-uploading-them/49310)
+3. Open the public HTTPS address and check that its certificate is valid for the domain. Open the HTTP address and check that it redirects to HTTPS. Check that the page, styles and scripts load over HTTPS. [InfinityFree HTTPS guide](https://forum.infinityfree.com/t/why-ssl-doesnt-work-on-www-subdomains-and-other-free-subdomain-ssl-issues/116209)
+4. In a normal browser, check all seven section links, the mobile menu, keyboard focus, all three languages, language after refresh, GitHub links and the privacy text. [InfinityFree browser check](https://forum.infinityfree.com/t/browser-security-system-features-and-limitations/49353)
+5. Under normal network conditions, open the browser Network panel, turn off the cache there and reload the public page at least three times. Record the page load time for each run, the device, the browser and the results. Task 1 NFR-06 sets a target of three seconds or less. Mark the live check **PASS** if all runs meet the target, or **FAIL** if a run is over the target.
+
+Live HTTPS, website and load checks are **PENDING**.
 
 ## Known limitations
 

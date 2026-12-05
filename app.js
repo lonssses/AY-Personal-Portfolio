@@ -54,19 +54,34 @@
   });
 
   const translations = window.portfolioContent;
-  if (!translations) {
+  const page = document.documentElement;
+  const copyVersion = page.dataset.copyVersion;
+  if (!translations || !copyVersion || window.portfolioContentVersion !== copyVersion) {
     return;
   }
 
-  const storageKey = "portfolio.language";
   const picker = document.querySelector("#language-picker");
   const description = document.querySelector('meta[name="description"]');
   const textNodes = document.querySelectorAll("[data-copy]");
   const labelNodes = document.querySelectorAll("[data-copy-label]");
+  const languages = Array.from(picker.options, option => option.value);
+  const requiredKeys = [
+    "pageTitle", "metaDescription",
+    ...Array.from(textNodes, element => element.dataset.copy),
+    ...Array.from(labelNodes, element => element.dataset.copyLabel),
+  ];
+  const hasCompleteCopy = languages.every(language => {
+    const copy = translations[language];
+    return copy && requiredKeys.every(key => typeof copy[key] === "string" && copy[key].trim());
+  });
+  if (!hasCompleteCopy) {
+    return;
+  }
+
+  const storageKey = "portfolio.language";
 
   function showLanguage(requestedLanguage) {
-    const isSupported = Object.prototype.hasOwnProperty.call(translations, requestedLanguage);
-    const language = isSupported ? requestedLanguage : "en";
+    const language = languages.includes(requestedLanguage) ? requestedLanguage : "en";
     const text = translations[language];
 
     for (const element of textNodes) {
@@ -76,7 +91,7 @@
       element.setAttribute("aria-label", text[element.dataset.copyLabel]);
     }
 
-    document.documentElement.lang = language;
+    page.lang = language;
     document.title = text.pageTitle;
     description.content = text.metaDescription;
     picker.value = language;

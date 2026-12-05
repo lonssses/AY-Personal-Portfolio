@@ -1,3 +1,4 @@
+window.portfolioContentVersion = "1";
 window.portfolioContent = {
   en: {
     pageTitle: "Alkhan Yerdaulet — Portfolio",
