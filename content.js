@@ -38,6 +38,8 @@ window.portfolioContent = {
     campusDescription: "A project about checking which rooms are free on campus.",
     kinoDescription: "A movie website inspired by KinoPoisk.",
     marketplaceDescription: "A project about a marketplace for students.",
+    githubLinkLabel: "View on GitHub",
+    githubNewTabHint: "Opens in a new tab.",
     interestsAchievementsTitle: "Interests and Achievements",
     interestsTitle: "Interests",
     football: "Football",
@@ -56,7 +58,7 @@ window.portfolioContent = {
     contactTitle: "Contact and Privacy",
     contactStatus: "I will add my professional profile link after I approve it.",
     privacyTitle: "Privacy statement",
-    privacyText: "You can read my portfolio without giving me your name or email. This site uses localStorage in your browser to save your language choice when storage is available. On InfinityFree, the host uses a cookie to check your browser and may record your IP address. If I add a contact link, the other service will handle your message under its own privacy policy.",
+    privacyText: "You can read my portfolio without giving me your name or email. This site uses localStorage in your browser to save your language choice when storage is available. On InfinityFree, the host uses a cookie to check your browser and may record your IP address. Project links open GitHub in a new tab. GitHub's privacy policy applies when you visit. If I add a contact link, the other service will handle your message under its own privacy policy.",
     footerTop: "Back to top"
   },
   kk: {
@@ -98,6 +100,8 @@ window.portfolioContent = {
     campusDescription: "Кампуста қай бөлмелер бос екенін тексеруге арналған жоба.",
     kinoDescription: "KinoPoisk-тен шабыт алып жасалған кино сайты.",
     marketplaceDescription: "Студенттерге арналған сауда алаңы туралы жоба.",
+    githubLinkLabel: "GitHub-та көру",
+    githubNewTabHint: "Жаңа қойындыда ашылады.",
     interestsAchievementsTitle: "Қызығушылықтар мен жетістіктер",
     interestsTitle: "Қызығушылықтар",
     football: "Футбол",
@@ -116,7 +120,7 @@ window.portfolioContent = {
     contactTitle: "Байланыс және құпиялық",
     contactStatus: "Кәсіби профилімнің сілтемесін мақұлдаған соң, оны осында қосамын.",
     privacyTitle: "Құпиялық туралы мәлімдеме",
-    privacyText: "Портфолиомды көру үшін маған атыңызды немесе электрондық пошта мекенжайыңызды берудің қажеті жоқ. Браузер рұқсат етсе, сайт таңдаған тіліңізді жергілікті жадта (localStorage) сақтайды. Сайт InfinityFree хостингінде ашылғанда, хостинг браузеріңізді тексеру үшін cookie файлын пайдаланады және IP мекенжайыңызды тіркеуі мүмкін. Байланыс сілтемесі қосылса, сол арқылы жіберген хабарламаңызды сыртқы қызмет өз құпиялық саясатына сай өңдейді.",
+    privacyText: "Портфолиомды көру үшін маған атыңызды немесе электрондық пошта мекенжайыңызды берудің қажеті жоқ. Браузер рұқсат етсе, сайт таңдаған тіліңізді жергілікті жадта (localStorage) сақтайды. Сайт InfinityFree хостингінде ашылғанда, хостинг браузеріңізді тексеру үшін cookie файлын пайдаланады және IP мекенжайыңызды тіркеуі мүмкін. Жоба сілтемелері GitHub сайтын жаңа қойындыда ашады. GitHub сайтына өткенде оның құпиялық саясаты қолданылады. Байланыс сілтемесі қосылса, сол арқылы жіберген хабарламаңызды сыртқы қызмет өз құпиялық саясатына сай өңдейді.",
     footerTop: "Бет басына өту"
   },
   ru: {
@@ -158,6 +162,8 @@ window.portfolioContent = {
     campusDescription: "Проект о том, как узнать, какие помещения в кампусе свободны.",
     kinoDescription: "Сайт о кино, вдохновлённый Кинопоиском.",
     marketplaceDescription: "Проект о торговой площадке для студентов.",
+    githubLinkLabel: "Посмотреть на GitHub",
+    githubNewTabHint: "Открывается в новой вкладке.",
     interestsAchievementsTitle: "Интересы и достижения",
     interestsTitle: "Интересы",
     football: "Футбол",
@@ -176,7 +182,7 @@ window.portfolioContent = {
     contactTitle: "Контакты и приватность",
     contactStatus: "Я добавлю ссылку на свой профессиональный профиль после её проверки и подтверждения.",
     privacyTitle: "Заявление о конфиденциальности",
-    privacyText: "Вы можете просматривать моё портфолио, не сообщая мне своё имя или адрес электронной почты. Сайт сохраняет выбранный язык в хранилище браузера (localStorage), если оно доступно. При размещении сайта на InfinityFree хостинг использует файл cookie для проверки браузера и может записывать ваш IP-адрес. Если я добавлю ссылку для связи, сообщения, отправленные по ней, будет обрабатывать внешний сервис по своей политике конфиденциальности.",
+    privacyText: "Вы можете просматривать моё портфолио, не сообщая мне своё имя или адрес электронной почты. Сайт сохраняет выбранный язык в хранилище браузера (localStorage), если оно доступно. При размещении сайта на InfinityFree хостинг использует файл cookie для проверки браузера и может записывать ваш IP-адрес. Ссылки на проекты открывают GitHub в новой вкладке. При переходе действует политика конфиденциальности GitHub. Если я добавлю ссылку для связи, сообщения, отправленные по ней, будет обрабатывать внешний сервис по своей политике конфиденциальности.",
     footerTop: "Наверх"
   }
 };

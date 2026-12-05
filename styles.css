@@ -363,11 +363,16 @@ a, button, select {
 .project-grid { display: grid; gap: 0.9rem; }
 
 .project-card {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
+  height: 100%;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  color: var(--text);
   background: var(--panel);
+  text-decoration: none;
   transition: border-color 160ms ease;
 }
 
@@ -376,6 +381,7 @@ a, button, select {
 .project-art {
   position: relative;
   display: grid;
+  flex: none;
   place-items: center;
   overflow: hidden;
   height: 8.25rem;
@@ -438,8 +444,39 @@ a, button, select {
 
 .project-market::after { transform: translateX(1.1rem) rotate(13deg); }
 
-.project-copy { padding: 1.15rem; }
+.project-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.15rem;
+}
+
 .project-copy p { margin-top: 0.6rem; }
+
+.project-github {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.project-card:is(:hover, :focus-visible) .project-github {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* GitHub's white Invertocat from https://brand.github.com/GitHub_Logos.zip
+   GitHub permits use for links to its projects. https://brand.github.com/foundations/logo#legal */
+.github-mark {
+  flex: none;
+  width: 1.5rem;
+  aspect-ratio: 64 / 63;
+  background: url("data:image/png;base64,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") center / contain no-repeat;
+}
 
 .personal-grid, .contact-section { display: grid; gap: 1.5rem; }
 
