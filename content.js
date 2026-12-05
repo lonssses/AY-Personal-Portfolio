@@ -1,6 +1,7 @@
 window.portfolioContent = {
   en: {
     pageTitle: "Alkhan Yerdaulet — Portfolio",
+    metaDescription: "Portfolio of Alkhan Yerdaulet, an Information Systems student at KBTU.",
     skipLink: "Skip to content",
     menu: "Menu",
     languageLabel: "Language",
@@ -34,7 +35,9 @@ window.portfolioContent = {
     subjectKazakh: "Kazakh",
     subjectArchitecture: "Computer Architecture",
     projectsTitle: "Academic Projects",
+    campusDescription: "A project about checking which rooms are free on campus.",
     kinoDescription: "A movie website inspired by KinoPoisk.",
+    marketplaceDescription: "A project about a marketplace for students.",
     interestsAchievementsTitle: "Interests and Achievements",
     interestsTitle: "Interests",
     football: "Football",
@@ -53,11 +56,12 @@ window.portfolioContent = {
     contactTitle: "Contact and Privacy",
     contactStatus: "I will add my professional profile link after I approve it.",
     privacyTitle: "Privacy statement",
-    privacyText: "You can read my portfolio without giving me your name or email. This site saves your language choice in your browser when storage is available. On InfinityFree, the host uses a cookie to check your browser and may record your IP address. If I add a contact link, the other service will handle your message under its own privacy policy.",
+    privacyText: "You can read my portfolio without giving me your name or email. This site uses localStorage in your browser to save your language choice when storage is available. On InfinityFree, the host uses a cookie to check your browser and may record your IP address. If I add a contact link, the other service will handle your message under its own privacy policy.",
     footerTop: "Back to top"
   },
   kk: {
     pageTitle: "Alkhan Yerdaulet — Портфолио",
+    metaDescription: "ҚБТУ-да «Ақпараттық жүйелер» мамандығы бойынша оқитын Alkhan Yerdaulet-тің портфолиосы.",
     skipLink: "Негізгі мазмұнға өту",
     menu: "Мәзір",
     languageLabel: "Тіл",
@@ -91,7 +95,9 @@ window.portfolioContent = {
     subjectKazakh: "Қазақ тілі",
     subjectArchitecture: "Компьютер архитектурасы",
     projectsTitle: "Оқу жобалары",
+    campusDescription: "Кампуста қай бөлмелер бос екенін тексеруге арналған жоба.",
     kinoDescription: "KinoPoisk-тен шабыт алып жасалған кино сайты.",
+    marketplaceDescription: "Студенттерге арналған сауда алаңы туралы жоба.",
     interestsAchievementsTitle: "Қызығушылықтар мен жетістіктер",
     interestsTitle: "Қызығушылықтар",
     football: "Футбол",
@@ -110,11 +116,12 @@ window.portfolioContent = {
     contactTitle: "Байланыс және құпиялық",
     contactStatus: "Кәсіби профилімнің сілтемесін мақұлдаған соң, оны осында қосамын.",
     privacyTitle: "Құпиялық туралы мәлімдеме",
-    privacyText: "Портфолиомды көру үшін маған атыңызды немесе электрондық пошта мекенжайыңызды берудің қажеті жоқ. Браузер рұқсат етсе, бұл сайт тіл таңдауыңызды браузерде сақтайды. Сайт InfinityFree хостингінде ашылғанда, хостинг браузеріңізді тексеру үшін cookie файлын пайдаланады және IP мекенжайыңызды тіркеуі мүмкін. Байланыс сілтемесі қосылса, сол арқылы жіберген хабарламаңызды сыртқы қызмет өз құпиялық саясатына сай өңдейді.",
-    footerTop: "Жоғарыға өту"
+    privacyText: "Портфолиомды көру үшін маған атыңызды немесе электрондық пошта мекенжайыңызды берудің қажеті жоқ. Браузер рұқсат етсе, сайт таңдаған тіліңізді жергілікті жадта (localStorage) сақтайды. Сайт InfinityFree хостингінде ашылғанда, хостинг браузеріңізді тексеру үшін cookie файлын пайдаланады және IP мекенжайыңызды тіркеуі мүмкін. Байланыс сілтемесі қосылса, сол арқылы жіберген хабарламаңызды сыртқы қызмет өз құпиялық саясатына сай өңдейді.",
+    footerTop: "Бет басына өту"
   },
   ru: {
     pageTitle: "Alkhan Yerdaulet — Портфолио",
+    metaDescription: "Портфолио студента КБТУ Alkhan Yerdaulet. Специальность — «Информационные системы».",
     skipLink: "Перейти к содержанию",
     menu: "Меню",
     languageLabel: "Язык",
@@ -148,7 +155,9 @@ window.portfolioContent = {
     subjectKazakh: "Казахский язык",
     subjectArchitecture: "Архитектура компьютеров",
     projectsTitle: "Учебные проекты",
+    campusDescription: "Проект о том, как узнать, какие помещения в кампусе свободны.",
     kinoDescription: "Сайт о кино, вдохновлённый Кинопоиском.",
+    marketplaceDescription: "Проект о торговой площадке для студентов.",
     interestsAchievementsTitle: "Интересы и достижения",
     interestsTitle: "Интересы",
     football: "Футбол",
@@ -159,15 +168,15 @@ window.portfolioContent = {
     mathAward: "Математическая олимпиада СНГ",
     volleyballAwardPlace: "Второе место",
     volleyballAward: "Городские соревнования по волейболу",
-    workTitle: "Опыт работы и планы",
+    workTitle: "Опыт работы и планы на будущее",
     workItemTitle: "Tele2",
     workDescription: "Интернет-услуги",
-    plansTitle: "Планы",
+    plansTitle: "Планы на будущее",
     plansDescription: "Я хочу и дальше развиваться в сфере интернет-услуг и телекоммуникаций.",
     contactTitle: "Связь и конфиденциальность",
-    contactStatus: "Я добавлю ссылку на свой профессиональный профиль после проверки.",
+    contactStatus: "Я добавлю ссылку на свой профессиональный профиль после её проверки и подтверждения.",
     privacyTitle: "Заявление о конфиденциальности",
-    privacyText: "Вы можете просматривать моё портфолио, не сообщая мне своё имя или адрес электронной почты. Сайт сохраняет выбранный язык в браузере, если браузер это позволяет. При размещении сайта на InfinityFree хостинг использует файл cookie для проверки браузера и может записывать ваш IP-адрес. Если я добавлю ссылку для связи, сообщения, отправленные по ней, будет обрабатывать внешний сервис по своей политике конфиденциальности.",
+    privacyText: "Вы можете просматривать моё портфолио, не сообщая мне своё имя или адрес электронной почты. Сайт сохраняет выбранный язык в хранилище браузера (localStorage), если оно доступно. При размещении сайта на InfinityFree хостинг использует файл cookie для проверки браузера и может записывать ваш IP-адрес. Если я добавлю ссылку для связи, сообщения, отправленные по ней, будет обрабатывать внешний сервис по своей политике конфиденциальности.",
     footerTop: "Наверх"
   }
 };

@@ -54,6 +54,7 @@
 
   const storageKey = "portfolio.language";
   const picker = document.querySelector("#language-picker");
+  const description = document.querySelector('meta[name="description"]');
   const textNodes = document.querySelectorAll("[data-copy]");
   const labelNodes = document.querySelectorAll("[data-copy-label]");
 
@@ -70,6 +71,7 @@
 
     document.documentElement.lang = language;
     document.title = text.pageTitle;
+    description.content = text.metaDescription;
     picker.value = language;
   }
 
