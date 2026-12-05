@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of Alkhan Yerdaulet, an Information Systems student at KBTU.">
+  <title>Alkhan Yerdaulet — Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="content.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-copy="skipLink">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="AY — Alkhan Yerdaulet">AY</a>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-controls="site-nav"
+        aria-expanded="false" data-copy="menu" hidden>Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-copy-label="navLabel">
+        <ul>
+          <li><a href="#home" data-copy="navHome">Home</a></li>
+          <li><a href="#education" data-copy="navEducation">Education</a></li>
+          <li><a href="#subjects" data-copy="navSubjects">Subjects</a></li>
+          <li><a href="#projects" data-copy="navProjects">Projects</a></li>
+          <li><a href="#interests" data-copy="navInterests">Interests</a></li>
+          <li><a href="#work" data-copy="navWork">Work</a></li>
+          <li><a href="#contact" data-copy="navContact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="language-control" hidden>
+        <label class="sr-only" for="language-picker" data-copy="languageLabel">Language</label>
+        <select id="language-picker">
+          <option value="en" lang="en" selected>English</option>
+          <option value="kk" lang="kk">Қазақша</option>
+          <option value="ru" lang="ru">Русский</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" tabindex="-1">
+    <section id="home" class="hero" aria-labelledby="home-heading" tabindex="-1">
+      <div>
+        <p class="hero-major" data-copy="heroMajor">Information Systems at KBTU</p>
+        <h1 id="home-heading">Alkhan <span>Yerdaulet</span></h1>
+        <p class="hero-intro" data-copy="heroIntro">I work at Tele2 in internet services.</p>
+        <div class="hero-links">
+          <a class="button-link button-primary" href="#projects" data-copy="heroProjects">View projects</a>
+          <a class="button-link button-secondary" href="#education" data-copy="heroEducation">My education</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-frame"></div>
+        <div class="hero-monogram"><span>A</span><span>Y</span></div>
+      </div>
+    </section>
+
+    <div class="study-grid">
+      <section id="education" class="section" aria-labelledby="education-heading" tabindex="-1">
+        <h2 id="education-heading" data-copy="educationTitle">Education</h2>
+        <ol class="timeline">
+          <li>
+            <h3 data-copy="schoolName">Lyceum No. 39</h3>
+            <p data-copy="schoolDescription">My previous school.</p>
+          </li>
+          <li>
+            <h3 data-copy="universityName">KBTU</h3>
+            <p data-copy="universityDescription">I study Information Systems.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="subjects" class="section" aria-labelledby="subjects-heading" tabindex="-1">
+        <h2 id="subjects-heading" data-copy="subjectsTitle">University Subjects</h2>
+        <ul class="subject-list">
+          <li data-copy="subjectStatistics">Statistics</li>
+          <li data-copy="subjectDiscrete">Discrete Structures</li>
+          <li data-copy="subjectEnglish">English</li>
+          <li data-copy="subjectTurkish">Turkish</li>
+          <li data-copy="subjectProgramming">Principles of Programming 1 and 2</li>
+          <li data-copy="subjectAlgorithms">Algorithms and Data Structures</li>
+          <li data-copy="subjectLinearAlgebra">Linear Algebra</li>
+          <li data-copy="subjectSociology">Sociology</li>
+          <li data-copy="subjectRussian">Russian</li>
+          <li data-copy="subjectKazakh">Kazakh</li>
+          <li data-copy="subjectArchitecture">Computer Architecture</li>
+        </ul>
+      </section>
+    </div>
+
+    <section id="projects" class="section" aria-labelledby="projects-heading" tabindex="-1">
+      <h2 id="projects-heading" data-copy="projectsTitle">Academic Projects</h2>
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="project-art project-campus" aria-hidden="true"></div>
+          <div class="project-copy">
+            <h3>Smart Campus Room Availability Checker</h3>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-art project-cinema" aria-hidden="true"></div>
+          <div class="project-copy">
+            <h3>KinoPoisk NotFake</h3>
+            <p data-copy="kinoDescription">A movie website inspired by KinoPoisk.</p>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-art project-market" aria-hidden="true"></div>
+          <div class="project-copy">
+            <h3>Student-Marketplace</h3>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="interests" class="section" aria-labelledby="interests-heading" tabindex="-1">
+      <h2 id="interests-heading" data-copy="interestsAchievementsTitle">Interests and Achievements</h2>
+      <div class="personal-grid">
+        <div>
+          <h3 data-copy="interestsTitle">Interests</h3>
+          <ul class="interest-list">
+            <li data-copy="football">Football</li>
+            <li data-copy="tennis">Tennis</li>
+            <li data-copy="counterStrike">Counter-Strike</li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-copy="achievementsTitle">Achievements</h3>
+          <ul class="awards">
+            <li>
+              <strong data-copy="mathAwardPlace">Third place</strong>
+              <span data-copy="mathAward">CIS math olympiad</span>
+            </li>
+            <li>
+              <strong data-copy="volleyballAwardPlace">Second place</strong>
+              <span data-copy="volleyballAward">City volleyball competition</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section" aria-labelledby="work-heading" tabindex="-1">
+      <h2 id="work-heading" data-copy="workTitle">Work Experience and Future Plans</h2>
+      <ol class="timeline career-timeline">
+        <li>
+          <h3 data-copy="workItemTitle">Tele2</h3>
+          <p data-copy="workDescription">Internet services</p>
+        </li>
+        <li>
+          <h3 data-copy="plansTitle">Future plans</h3>
+          <p data-copy="plansDescription">I want to keep building my career in internet services and telecommunications.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="contact" class="section contact-section" aria-labelledby="contact-heading" tabindex="-1">
+      <div>
+        <h2 id="contact-heading" data-copy="contactTitle">Contact and Privacy</h2>
+        <p class="contact-status" data-copy="contactStatus">I will add my professional profile link after I approve it.</p>
+      </div>
+      <div class="privacy-copy">
+        <h3 data-copy="privacyTitle">Privacy statement</h3>
+        <p data-copy="privacyText">You can read my portfolio without giving me your name or email. This site saves your language choice in your browser when storage is available. On InfinityFree, the host uses a cookie to check your browser and may record your IP address. If I add a contact link, the other service will handle your message under its own privacy policy.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Alkhan Yerdaulet</span>
+      <a href="#home" data-copy="footerTop">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>
