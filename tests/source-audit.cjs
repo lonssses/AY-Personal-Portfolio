@@ -15,6 +15,7 @@ const revisions = lines(runGit("rev-list", "--all"));
 const remotes = lines(runGit("remote"));
 const browserFiles = ["index.html", "styles.css", "content.js", "app.js"];
 const checkout = browserFiles.map(read).join("\n");
+const html = read("index.html");
 const permissions = /target="_blank"\s+rel="noopener noreferrer"/g;
 const secretPatterns = [
   /\b(?:github_pat_|gh[pousr]_|sk_(?:live|test)_)[A-Za-z0-9_-]{16,}\b/,
@@ -29,12 +30,15 @@ assert.ok(files.includes("README.md"));
 assert.ok(files.includes("docs/diagrams/task3-use-case.puml"));
 assert.ok(files.includes("docs/diagrams/task3-components.mmd"));
 assert.ok(!files.some(file => /(?:^|\/)(?:node_modules|package\.json|package-lock\.json|\.env(?:\.|$))/.test(file)));
-assert.equal((read("index.html").match(permissions) || []).length, 4);
+assert.equal((html.match(permissions) || []).length, 4);
 assert.ok(!/\b(?:innerHTML|outerHTML|insertAdjacentHTML|document\.write)\b|\beval\s*\(/.test(checkout));
 assert.ok(!/<form\b|\b(?:fetch|XMLHttpRequest|WebSocket)\s*\(/i.test(checkout));
-for (const match of read("index.html").matchAll(/\bsrc="([^"]+)"/g)) {
-  assert.ok(browserFiles.includes(match[1]));
-}
+const assetVersion = html.match(/data-copy-version="(\d+)"/)?.[1];
+assert.ok(assetVersion);
+assert.ok(read("content.js").includes('window.portfolioContentVersion = "' + assetVersion + '"'));
+const scriptSources = [...html.matchAll(/\bsrc="([^"]+)"/g)].map(match => match[1]);
+assert.deepEqual(scriptSources, ["content.js?v=" + assetVersion, "app.js?v=" + assetVersion]);
+assert.equal(html.match(/<link rel="stylesheet" href="([^"]+)"/)?.[1], "styles.css?v=" + assetVersion);
 for (const match of read("styles.css").replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/url\("([^"]+)"/g)) {
   assert.ok(match[1].startsWith("data:"));
 }

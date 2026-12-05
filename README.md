@@ -75,7 +75,7 @@ The browser scripts use an existing Playwright setup and Chrome. They can also c
 
 ## Change translations
 
-Keep `data-copy-version` on `<html>` in `index.html` equal to `window.portfolioContentVersion` in `content.js`. Update both values when you change translation text or keys. Keep the English HTML text in sync with the English translations. Use one commit for the release so these files go together.
+Keep `data-copy-version` on `<html>` in `index.html` equal to `window.portfolioContentVersion` in `content.js`. Use the same version in the `?v=` links for the style sheet and two scripts. Increase the version when any of those assets changes so returning browsers fetch the new files. Keep the English HTML text in sync with the English translations. Commit and deploy the four files together.
 
 ## Deploy to InfinityFree
 

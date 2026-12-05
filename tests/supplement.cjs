@@ -12,6 +12,7 @@ const desktop = { width: 1440, height: 900 };
 const picker = "#language-picker";
 const nav = "#site-nav";
 const menu = "#menu-toggle";
+const contentRoute = url => url.origin === site.origin && url.pathname === "/content.js";
 let browser;
 let passed = 0;
 let failed = 0;
@@ -109,7 +110,7 @@ async function contrast() {
 async function missingContent() {
   let status;
   const { context, page, errors } = await open({ viewport: mobile }, async ctx => {
-    await ctx.route("**/content.js", route => {
+    await ctx.route(contentRoute, route => {
       status = 503;
       return route.fulfill({ status, contentType: "application/javascript", body: "" });
     });
@@ -133,7 +134,7 @@ async function checkTranslationFallback(change) {
   const script = fs.readFileSync(path.join(project, "content.js"), "utf8");
   const { context, page, errors } = await open({ viewport: mobile }, async ctx => {
     await ctx.addInitScript(() => localStorage.setItem("portfolio.language", "ru"));
-    await ctx.route("**/content.js", route => route.fulfill({
+    await ctx.route(contentRoute, route => route.fulfill({
       contentType: "application/javascript; charset=utf-8",
       body: script + "\n" + change + "\n",
     }));
@@ -213,7 +214,7 @@ async function legacyMediaQuery() {
 
 async function plainText() {
   const script = fs.readFileSync(path.join(project, "content.js"), "utf8");
-  const { context, page, errors } = await open({}, ctx => ctx.route("**/content.js", route => route.fulfill({
+  const { context, page, errors } = await open({}, ctx => ctx.route(contentRoute, route => route.fulfill({
     contentType: "application/javascript; charset=utf-8",
     body: script + '\nwindow.portfolioContent.en.heroIntro = "<b>QA sample</b>";\n',
   })));
